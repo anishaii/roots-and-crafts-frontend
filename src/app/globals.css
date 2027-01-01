@@ -1,0 +1,140 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/*
+  Roots & Crafts colours, from the Figma file.
+  The first group follows the shadcn/ui names, so components added later pick the colours up.
+*/
+:root {
+  --radius: 0.5rem;
+
+  --background: #f4efe5; /* ivory */
+  --foreground: #243d35; /* deep green: headings and most text */
+  --card: #f4efe5;
+  --card-foreground: #243d35;
+  --popover: #f4efe5;
+  --popover-foreground: #243d35;
+  --primary: #a95740; /* terracotta: buttons, current page */
+  --primary-foreground: #ffffff;
+  --secondary: #d8c5a5; /* sand: cards and bands */
+  --secondary-foreground: #243d35;
+  --muted: #e9dec9; /* light sand: info boxes */
+  --muted-foreground: #65513f; /* walnut: body text */
+  --accent: #e9dec9;
+  --accent-foreground: #243d35;
+  --destructive: #963f46; /* crimson: errors, small labels */
+  --border: #d8c5a5;
+  --input: #65513f;
+  --ring: #243d35;
+
+  /* warm dark brown, like the deepest shadows in the hero pictures: the fade behind the words */
+  --umber: #181310;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* the same colours by their design names */
+  --color-ivory: var(--background);
+  --color-deep-green: var(--foreground);
+  --color-sand: var(--secondary);
+  --color-crimson: var(--destructive);
+  --color-umber: var(--umber);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-sans: var(--font-dm-sans);
+  --font-heading: var(--font-fraunces);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    color-scheme: light;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    line-height: 1.5;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+}
+
+/* page width: 1200px of content, as in the designs */
+@utility page-width {
+  @apply mx-auto w-full max-w-[1248px] px-5 sm:px-6;
+}
+
+/*
+  Text sizes. Use only these, so every page looks the same:
+    12px  text-xs        small labels, copyright
+    14px  text-sm        menu, buttons, links, card details, form labels
+    16px  text-base      card names, prices, paragraphs
+    36px  section-title  headings of sections and pages (30px on phones)
+    60px  only the big heading on the home page (44px on phones)
+  The line under the logo name is the one exception (10px).
+*/
+
+/* The fade over the hero pictures: a long one from the left on computers, a short one from below on phones. */
+@utility hero-fade {
+  background: linear-gradient(in oklab 0deg, var(--umber) 0%, rgb(24 19 16 / 0.6) 14%, rgb(24 19 16 / 0) 45%);
+  @variant lg {
+    background: linear-gradient(
+      in oklab 90deg,
+      rgb(24 19 16 / 0.9) 0%,
+      rgb(24 19 16 / 0.8) 30%,
+      rgb(24 19 16 / 0.45) 54%,
+      rgb(24 19 16 / 0.1) 76%,
+      rgb(24 19 16 / 0) 100%
+    );
+  }
+}
+
+/* small label in capitals above a heading */
+@utility section-label {
+  @apply text-xs font-semibold uppercase;
+  letter-spacing: 0.1em;
+  line-height: 20px;
+}
+
+/* big section heading. Put <em> around the words that should be in italics. */
+@utility section-title {
+  @apply font-heading text-3xl font-semibold lg:text-4xl;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  & em {
+    @apply curly;
+  }
+}
+
+/* the light, curly italics of the headings */
+@utility curly {
+  font-weight: 400;
+  font-variation-settings: "WONK" 1;
+}
