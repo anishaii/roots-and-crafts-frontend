@@ -8,6 +8,7 @@ import AccountMenu from "@/components/layout/AccountMenu";
 import Logo from "@/components/layout/Logo";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/lib/context/AuthContext";
+import { useCart } from "@/lib/context/CartContext";
 import { CATALOGUE_SEARCH_ID, ROUTES } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 
@@ -43,7 +44,7 @@ function IconLink({
       href={href}
       onClick={onClick}
       aria-label={label}
-      className="flex size-11 items-center justify-center rounded-lg transition-colors hover:text-primary [&_svg]:size-5"
+      className="relative flex size-11 items-center justify-center rounded-lg transition-colors hover:text-primary [&_svg]:size-5"
     >
       {children}
     </Link>
@@ -53,6 +54,7 @@ function IconLink({
 export default function Navbar() {
   const pathname = usePathname();
   const { user, logout } = useAuth();
+  const { count } = useCart();
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
 
@@ -93,8 +95,16 @@ export default function Navbar() {
               </IconLink>
             </div>
           )}
-          <IconLink href={ROUTES.cart} label="Cart">
+          <IconLink
+            href={ROUTES.cart}
+            label={count > 0 ? `Cart, ${count} ${count === 1 ? "piece" : "pieces"}` : "Cart"}
+          >
             <ShoppingCart />
+            {count > 0 && (
+              <span className="absolute top-0.5 right-0 flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-xs font-semibold text-primary-foreground">
+                {count > 99 ? "99+" : count}
+              </span>
+            )}
           </IconLink>
 
           <div className="ml-2 hidden lg:block">

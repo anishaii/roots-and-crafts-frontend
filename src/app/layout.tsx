@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { DM_Sans, Fraunces } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider } from "@/lib/context/AuthContext";
+import { CartProvider } from "@/lib/context/CartContext";
 import { getSession } from "@/lib/session";
 import "./globals.css";
 
@@ -27,7 +28,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       {/* suppressHydrationWarning: browser extensions can add attributes to <body> before React loads */}
       <body className="flex min-h-full flex-col" suppressHydrationWarning>
         <AuthProvider initialUser={user} expired={expired}>
-          {children}
+          <CartProvider>{children}</CartProvider>
         </AuthProvider>
         <Toaster />
       </body>

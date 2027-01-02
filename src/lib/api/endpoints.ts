@@ -12,10 +12,16 @@ export const API = {
     LIST: "/api/product",
     FILTERS: "/api/product/filters",
     BY_SLUG: (slug: string) => `/api/product/${encodeURIComponent(slug)}`,
+    REVIEWS: (slug: string) => `/api/product/${encodeURIComponent(slug)}/review`,
   },
   FAVOURITE: {
     IDS: "/api/favourite/ids",
     BY_PRODUCT: (productId: string) => `/api/favourite/${encodeURIComponent(productId)}`, // POST saves, DELETE removes
+  },
+  CART: {
+    GET: "/api/cart",
+    ADD_ITEM: "/api/cart/item",
+    MERGE: "/api/cart/merge",
   },
   SUBSCRIBER: "/api/subscriber",
 } as const;

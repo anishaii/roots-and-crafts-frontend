@@ -96,6 +96,7 @@
     12px  text-xs        small labels, copyright
     14px  text-sm        menu, buttons, links, card details, form labels
     16px  text-base      card names, prices, paragraphs
+    20px  block-title    headings of blocks inside a page, and the price on the product page (text-xl)
     36px  section-title  headings of sections and pages (30px on phones)
     60px  only the big heading on the home page (44px on phones)
   The line under the logo name is the one exception (10px).
@@ -131,6 +132,12 @@
   & em {
     @apply curly;
   }
+}
+
+/* heading of a block inside a page, such as "Who made it" */
+@utility block-title {
+  @apply font-heading text-xl font-semibold;
+  letter-spacing: -0.01em;
 }
 
 /* the light, curly italics of the headings */

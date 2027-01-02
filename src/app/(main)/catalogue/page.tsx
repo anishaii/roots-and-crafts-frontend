@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { cache } from "react";
-import { ChevronRight } from "lucide-react";
+import Breadcrumb from "@/components/Breadcrumb";
 import ProductCard from "@/components/ProductCard";
 import { getCrafts } from "@/lib/api/craft";
 import { getProductFilters, getProducts } from "@/lib/api/product";
@@ -76,19 +75,9 @@ export default async function CataloguePage({ searchParams }: Props) {
     <CatalogueProvider query={query} filters={filters}>
       <div className="page-width pt-8 pb-16 lg:pt-10 lg:pb-20">
         {craft && (
-          <nav aria-label="Breadcrumb" className="mb-4 text-sm">
-            <ol className="flex items-center gap-2">
-              <li>
-                <Link href={ROUTES.catalogue} className="text-muted-foreground hover:underline">
-                  Catalogue
-                </Link>
-              </li>
-              <ChevronRight aria-hidden className="size-4 text-muted-foreground" />
-              <li aria-current="page" className="font-semibold">
-                {craft.name}
-              </li>
-            </ol>
-          </nav>
+          <div className="mb-4">
+            <Breadcrumb links={[{ href: ROUTES.catalogue, label: "Catalogue" }]} current={craft.name} />
+          </div>
         )}
 
         <div className="flex flex-col gap-6 border-b border-border pb-6 lg:flex-row lg:items-end lg:justify-between lg:pb-8">
