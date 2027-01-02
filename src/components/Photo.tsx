@@ -13,3 +13,6 @@ export default function Photo({
   const isPlaceholder = url.startsWith("/");
   return <Image src={isPlaceholder ? `${API_BASE_URL}${url}` : url} alt={alt} unoptimized={isPlaceholder} {...props} />;
 }
+
+// false while there is only the "Photo coming soon" picture
+export const isRealPhoto = (photo?: PhotoType) => !!photo && !photo.url.startsWith("/");

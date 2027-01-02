@@ -17,3 +17,13 @@ export function getErrorMessage(error: unknown, fallback = "Something went wrong
 
 // true when the backend no longer accepts the log in, for example after 7 days
 export const isLoginExpired = (error: unknown) => axios.isAxiosError(error) && error.response?.status === 401;
+
+// For a page about one thing. "missing": there is no such thing, so the page answers "not found".
+// null: the backend is down.
+export async function loadOne<T>(request: Promise<{ data: T }>): Promise<T | "missing" | null> {
+  try {
+    return (await request).data;
+  } catch (error) {
+    return axios.isAxiosError(error) && error.response?.status === 404 ? "missing" : null;
+  }
+}

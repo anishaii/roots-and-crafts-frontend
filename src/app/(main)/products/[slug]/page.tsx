@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { cache } from "react";
-import { isAxiosError } from "axios";
 import Breadcrumb from "@/components/Breadcrumb";
 import FavouriteButton from "@/components/FavouriteButton";
+import LoadError from "@/components/LoadError";
 import Stars from "@/components/Stars";
+import { loadOne } from "@/lib/api/error";
 import { getProductBySlug } from "@/lib/api/product";
 import { getReviews } from "@/lib/api/review";
 import { loadFavouriteIds } from "@/lib/favourites";
@@ -19,15 +20,8 @@ import Story from "./_components/Story";
 
 type Props = PageProps<"/products/[slug]">;
 
-// "missing": there is no such product. null: the backend is down.
-// "cache": the title of the browser tab and the page itself both need the product, one request is enough.
-const loadProduct = cache(async (slug: string) => {
-  try {
-    return (await getProductBySlug(slug)).data;
-  } catch (error) {
-    return isAxiosError(error) && error.response?.status === 404 ? "missing" : null;
-  }
-});
+// "cache": the title of the browser tab and the page itself both need the product, one request is enough
+const loadProduct = cache((slug: string) => loadOne(getProductBySlug(slug)));
 
 const loadReviews = async (slug: string) => {
   try {
@@ -54,11 +48,7 @@ export default async function ProductPage({ params }: Props) {
 
   if (product === "missing") notFound();
   if (!product) {
-    return (
-      <p role="alert" className="page-width py-24 text-center text-muted-foreground">
-        This craft can&apos;t be shown right now. Please refresh the page in a moment.
-      </p>
-    );
+    return <LoadError>This craft</LoadError>;
   }
 
   const { craft, maker, ratingAverage, reviewCount } = product;

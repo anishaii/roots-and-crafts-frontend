@@ -58,7 +58,10 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
 
-  const isActive = (href: string) => pathname === href || (href !== ROUTES.home && pathname.startsWith(`${href}/`));
+  const isIn = (href: string) => pathname === href || (href !== ROUTES.home && pathname.startsWith(`${href}/`));
+  // maker pages belong to "Craft Stories", and product pages to "Catalogue"
+  const isActive = (href: string) =>
+    isIn(href) || (href === ROUTES.craftStories && isIn("/makers")) || (href === ROUTES.catalogue && isIn("/products"));
 
   return (
     <header className="sticky top-0 z-40 bg-background shadow-[0_1px_0_0_rgb(36_61_53/0.08)]">

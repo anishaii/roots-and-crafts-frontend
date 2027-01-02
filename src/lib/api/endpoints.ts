@@ -7,6 +7,10 @@ export const API = {
   },
   CRAFT: {
     LIST: "/api/craft",
+    BY_SLUG: (slug: string) => `/api/craft/${encodeURIComponent(slug)}`,
+  },
+  MAKER: {
+    BY_SLUG: (slug: string) => `/api/maker/${encodeURIComponent(slug)}`,
   },
   PRODUCT: {
     LIST: "/api/product",
