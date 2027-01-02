@@ -9,6 +9,9 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  // otherwise "npm run dev" creates an AGENTS.md file
+  agentRules: false,
+  experimental: { agentUpgrade: false },
   // otherwise "npm run dev" prints what people type in the log in form, with their password
   logging: { serverFunctions: false },
   images: {

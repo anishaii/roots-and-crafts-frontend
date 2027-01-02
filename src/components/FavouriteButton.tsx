@@ -28,7 +28,7 @@ export default function FavouriteButton({
 
   const askToLogin = (message: string) => {
     toast.info(message);
-    router.push(loginPath(pathname));
+    router.push(loginPath(pathname + window.location.search)); // with the filters of the catalogue
   };
 
   const toggle = () => {

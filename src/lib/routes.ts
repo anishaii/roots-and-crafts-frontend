@@ -1,3 +1,6 @@
+// the search box on the catalogue page
+export const CATALOGUE_SEARCH_ID = "search";
+
 // Every page address in one place.
 export const ROUTES = {
   home: "/",
@@ -5,6 +8,7 @@ export const ROUTES = {
   register: "/register",
   forgotPassword: "/forgot-password",
   catalogue: "/catalogue",
+  catalogueSearch: `/catalogue#${CATALOGUE_SEARCH_ID}`,
   craftInCatalogue: (slug: string) => `/catalogue?craft=${encodeURIComponent(slug)}`,
   product: (slug: string) => `/products/${encodeURIComponent(slug)}`,
   craftStories: "/craft-stories",

@@ -8,7 +8,7 @@ import AccountMenu from "@/components/layout/AccountMenu";
 import Logo from "@/components/layout/Logo";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/lib/context/AuthContext";
-import { ROUTES } from "@/lib/routes";
+import { CATALOGUE_SEARCH_ID, ROUTES } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 
 const LINKS = [
@@ -19,10 +19,29 @@ const LINKS = [
   { href: ROUTES.contact, label: "Contact" },
 ];
 
-function IconLink({ href, label, children }: { href: string; label: string; children: React.ReactNode }) {
+// Search opens the catalogue with the search box selected. On the catalogue itself it only selects the box.
+function goToSearch(event: React.MouseEvent) {
+  const box = document.getElementById(CATALOGUE_SEARCH_ID);
+  if (!box) return;
+  event.preventDefault();
+  box.focus();
+}
+
+function IconLink({
+  href,
+  label,
+  onClick,
+  children,
+}: {
+  href: string;
+  label: string;
+  onClick?: (event: React.MouseEvent) => void;
+  children: React.ReactNode;
+}) {
   return (
     <Link
       href={href}
+      onClick={onClick}
       aria-label={label}
       className="flex size-11 items-center justify-center rounded-lg transition-colors hover:text-primary [&_svg]:size-5"
     >
@@ -63,7 +82,7 @@ export default function Navbar() {
         <div className="flex items-center lg:gap-1">
           {/* on a small phone search is in the menu */}
           <div className="hidden sm:block">
-            <IconLink href={ROUTES.catalogue} label="Search the catalogue">
+            <IconLink href={ROUTES.catalogueSearch} label="Search the catalogue" onClick={goToSearch}>
               <Search />
             </IconLink>
           </div>
@@ -112,13 +131,16 @@ export default function Navbar() {
           <div className="page-width py-2">
             {[
               ...LINKS,
-              { href: `${ROUTES.catalogue}#search`, label: "Search" },
+              { href: ROUTES.catalogueSearch, label: "Search" },
               ...(user ? [{ href: ROUTES.favourites, label: "Favourites" }] : []),
             ].map(({ href, label }) => (
               <Link
                 key={href}
                 href={href}
-                onClick={close}
+                onClick={(event) => {
+                  close();
+                  if (href === ROUTES.catalogueSearch) goToSearch(event);
+                }}
                 aria-current={isActive(href) ? "page" : undefined}
                 className={cn(
                   "flex h-12 items-center border-b border-border/60 text-sm font-medium",

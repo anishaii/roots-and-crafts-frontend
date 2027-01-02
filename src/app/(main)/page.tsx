@@ -5,10 +5,9 @@ import PopularSection from "@/components/landing/PopularSection";
 import PromiseSection from "@/components/landing/PromiseSection";
 import ValuesBand from "@/components/landing/ValuesBand";
 import { getCrafts } from "@/lib/api/craft";
-import { getFavouriteIds } from "@/lib/api/favourite";
 import { getProductsBySlugs } from "@/lib/api/product";
 import { HOME_PRODUCTS } from "@/lib/constants";
-import { getTokenCookie } from "@/lib/cookies";
+import { loadFavouriteIds } from "@/lib/favourites";
 
 const CRAFTS_SHOWN = 4;
 
@@ -19,15 +18,6 @@ async function loadCatalogue() {
     return { crafts: crafts.data.slice(0, CRAFTS_SHOWN), products };
   } catch {
     return null;
-  }
-}
-
-async function loadFavouriteIds(): Promise<string[]> {
-  if (!(await getTokenCookie())) return [];
-  try {
-    return (await getFavouriteIds()).data;
-  } catch {
-    return []; // the hearts are then empty, which is better than no page
   }
 }
 

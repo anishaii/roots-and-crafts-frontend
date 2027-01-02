@@ -1,5 +1,6 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { getErrorMessage, isLoginExpired } from "../api/error";
 import { addFavourite, removeFavourite } from "../api/favourite";
 import { clearAuthCookies } from "../cookies";
@@ -11,6 +12,7 @@ export async function handleSetFavourite(
 ): Promise<ActionResult & { loginExpired?: boolean }> {
   try {
     const result = saved ? await addFavourite(productId) : await removeFavourite(productId);
+    revalidatePath("/", "layout"); // pages opened before show the right hearts when going back
     return { success: true, message: result.message };
   } catch (error) {
     if (isLoginExpired(error)) {

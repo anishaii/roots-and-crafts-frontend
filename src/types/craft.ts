@@ -5,5 +5,6 @@ export interface Craft {
   name: string;
   slug: string;
   tagline: string;
+  description: string;
   image: Photo;
 }

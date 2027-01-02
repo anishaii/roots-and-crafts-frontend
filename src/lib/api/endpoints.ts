@@ -9,6 +9,8 @@ export const API = {
     LIST: "/api/craft",
   },
   PRODUCT: {
+    LIST: "/api/product",
+    FILTERS: "/api/product/filters",
     BY_SLUG: (slug: string) => `/api/product/${encodeURIComponent(slug)}`,
   },
   FAVOURITE: {

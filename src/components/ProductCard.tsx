@@ -3,18 +3,32 @@ import { ArrowRight } from "lucide-react";
 import FavouriteButton from "@/components/FavouriteButton";
 import Photo from "@/components/Photo";
 import { ROUTES } from "@/lib/routes";
-import { formatPrice } from "@/lib/utils";
+import { cn, formatPrice } from "@/lib/utils";
 import type { ProductCard as ProductCardType } from "@/types/product";
 
-export default function ProductCard({ product, saved }: { product: ProductCardType; saved: boolean }) {
+// "framed" is the card in the catalogue: a square picture, and a border because the page has the same colour.
+export default function ProductCard({
+  product,
+  saved,
+  framed = false,
+}: {
+  product: ProductCardType;
+  saved: boolean;
+  framed?: boolean;
+}) {
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-lg bg-background">
-      <div className="relative aspect-[282/224] overflow-hidden bg-muted">
+    <article
+      className={cn(
+        "group relative flex flex-col overflow-hidden rounded-lg bg-background",
+        framed && "border border-border",
+      )}
+    >
+      <div className={cn("relative overflow-hidden bg-muted", framed ? "aspect-square" : "aspect-[282/224]")}>
         <Photo
           photo={product.photos[0]}
           alt={product.name}
           fill
-          sizes="(min-width: 1024px) 282px, 50vw"
+          sizes="(min-width: 1024px) 300px, 50vw"
           className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
       </div>
