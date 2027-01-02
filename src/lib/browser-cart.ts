@@ -3,6 +3,7 @@ import type { CartItem } from "@/types/cart";
 // The cart of a visitor who is not logged in. It is kept in the browser, and after log in
 // CartContext moves it to the account.
 const KEY = "roots_crafts_cart";
+const GIFT_KEY = "roots_crafts_cart_gift";
 const CHANGED = "roots-crafts-cart"; // event, so the number in the header follows
 const MAX_ITEMS = 50; // different crafts, the same as in the backend
 
@@ -33,7 +34,30 @@ function write(items: CartItem[]): boolean {
   }
 }
 
-export const clearBrowserCart = () => write([]);
+// replaces the whole cart
+export const writeBrowserCart = (items: CartItem[]) => write(items);
+
+export function clearBrowserCart() {
+  write([]);
+  setBrowserCartGift(false);
+}
+
+export function isBrowserCartGift(): boolean {
+  try {
+    return localStorage.getItem(GIFT_KEY) === "yes";
+  } catch {
+    return false;
+  }
+}
+
+export function setBrowserCartGift(isGift: boolean) {
+  try {
+    if (isGift) localStorage.setItem(GIFT_KEY, "yes");
+    else localStorage.removeItem(GIFT_KEY);
+  } catch {
+    // the browser does not allow saving
+  }
+}
 
 // Puts a craft in the cart with this quantity. Returns a message when that is not possible.
 export function setBrowserCartItem({ productId, quantity }: CartItem): string | null {
@@ -44,6 +68,9 @@ export function setBrowserCartItem({ productId, quantity }: CartItem): string | 
   else items.push({ productId, quantity });
   return write(items) ? null : "Your browser does not allow saving a cart. Log in to use one.";
 }
+
+export const removeBrowserCartItem = (productId: string) =>
+  write(readBrowserCart().filter((item) => item.productId !== productId));
 
 export const quantityInBrowserCart = (productId: string) =>
   readBrowserCart().find((item) => item.productId === productId)?.quantity ?? 0;

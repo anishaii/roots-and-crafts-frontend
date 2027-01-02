@@ -20,9 +20,10 @@ export const ROUTES = {
   delivery: "/delivery",
   returns: "/returns",
   cart: "/cart",
+  checkout: "/checkout",
   favourites: "/favourites",
 } as const;
 
 // Who can open which page. proxy.ts reads these lists. A page that is in neither list is open to everyone.
 export const PUBLIC_ONLY_ROUTES: string[] = [ROUTES.login, ROUTES.register]; // logged-in users go to the home page
-export const PROTECTED_ROUTES: string[] = [ROUTES.favourites]; // visitors go to the log in page
+export const PROTECTED_ROUTES: string[] = [ROUTES.favourites, ROUTES.checkout]; // visitors go to the log in page

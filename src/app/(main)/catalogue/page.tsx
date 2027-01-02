@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { cache } from "react";
 import Breadcrumb from "@/components/Breadcrumb";
+import Pagination from "@/components/Pagination";
 import ProductCard from "@/components/ProductCard";
 import { getCrafts } from "@/lib/api/craft";
 import { getProductFilters, getProducts } from "@/lib/api/product";
@@ -11,7 +12,6 @@ import { ROUTES } from "@/lib/routes";
 import ActiveFilters from "./_components/ActiveFilters";
 import { CatalogueProvider, Results } from "./_components/CatalogueContext";
 import { ClearAllButton, FilterBox, FilterSheet } from "./_components/Filters";
-import Pagination from "./_components/Pagination";
 import SearchBox from "./_components/SearchBox";
 import SortMenu from "./_components/SortMenu";
 
@@ -113,7 +113,7 @@ export default async function CataloguePage({ searchParams }: Props) {
                     </li>
                   ))}
                 </ul>
-                <Pagination query={query} totalPages={totalPages} />
+                <Pagination page={query.page} totalPages={totalPages} hrefOf={(page) => toHref({ ...query, page })} />
               </>
             ) : (
               <div className="flex flex-col items-center rounded-lg border border-border px-6 py-16 text-center">

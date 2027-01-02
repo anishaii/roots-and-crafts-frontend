@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { toHref, type CatalogueQuery } from "@/lib/catalogue";
 import { cn } from "@/lib/utils";
 
 const CIRCLE = "flex size-11 items-center justify-center rounded-full text-sm font-semibold";
@@ -29,10 +28,16 @@ function Arrow({ href, label, children }: { href: string | null; label: string; 
   );
 }
 
-export default function Pagination({ query, totalPages }: { query: CatalogueQuery; totalPages: number }) {
+export default function Pagination({
+  page,
+  totalPages,
+  hrefOf,
+}: {
+  page: number;
+  totalPages: number;
+  hrefOf: (page: number) => string;
+}) {
   if (totalPages <= 1) return null;
-  const { page } = query;
-  const hrefOf = (number: number) => toHref({ ...query, page: number });
 
   return (
     <nav aria-label="Pages" className="mt-10 flex items-center justify-center gap-2">

@@ -21,3 +21,11 @@ export async function getProductsBySlugs(slugs: string[]): Promise<ProductCard[]
   if (found.length === 0 && failed) throw failed.reason;
   return found;
 }
+
+// popular products that are in stock, without the ones in "exclude"
+export const getSuggestions = async (exclude: string[], limit = 4) =>
+  (
+    await publicAxios.get<ApiResponse<ProductCard[]>>(API.PRODUCT.SUGGESTIONS, {
+      params: { exclude: exclude.join(",") || undefined, limit },
+    })
+  ).data;

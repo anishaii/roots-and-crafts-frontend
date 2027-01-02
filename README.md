@@ -2,7 +2,7 @@
 
 Next.js + React + TypeScript + Tailwind website for Roots & Crafts, an online shop for handmade Nepali crafts.
 
-Done so far: step 1 (setup, home page, sign up and log in), step 2 (catalogue), step 3 (product page) and step 4 (maker pages and craft stories).
+Done so far: step 1 (setup, home page, sign up and log in), step 2 (catalogue), step 3 (product page), step 4 (maker pages and craft stories) and step 5 (favourites and cart).
 
 ## Run
 You need Node 20.19 or newer, and the backend (`roots-and-crafts-backend`) running on http://localhost:5000.

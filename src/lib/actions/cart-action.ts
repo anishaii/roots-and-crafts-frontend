@@ -1,18 +1,19 @@
 "use server";
 
-import { addCartItem, getCart, mergeCart } from "../api/cart";
+import { addCartItem, getCart, mergeCart, previewCart, removeCartItem, setCartGift, updateCartItem } from "../api/cart";
 import { getErrorMessage, isLoginExpired } from "../api/error";
+import { getSuggestions } from "../api/product";
 import { clearAuthCookies } from "../cookies";
 import type { ActionResult, ApiResponse } from "@/types/api";
 import type { Cart, CartItem } from "@/types/cart";
+import type { ProductCard } from "@/types/product";
 
 export type CartResult = ActionResult<Cart> & { loginExpired?: boolean };
 
-// the cart that is saved with the account of a logged-in shopper
 async function run(request: Promise<ApiResponse<Cart>>): Promise<CartResult> {
   try {
     const { message, data } = await request;
-    return { success: true, message, data: { itemCount: data.itemCount, notAdded: data.notAdded } };
+    return { success: true, message, data };
   } catch (error) {
     if (isLoginExpired(error)) {
       await clearAuthCookies();
@@ -22,6 +23,22 @@ async function run(request: Promise<ApiResponse<Cart>>): Promise<CartResult> {
   }
 }
 
+// The cart that is saved with the account of a logged-in shopper. Every answer holds the whole cart.
 export const handleGetCart = async () => run(getCart());
 export const handleAddToCart = async (item: CartItem) => run(addCartItem(item));
-export const handleMergeCart = async (items: CartItem[]) => run(mergeCart(items));
+export const handleUpdateCartItem = async (item: CartItem) => run(updateCartItem(item));
+export const handleRemoveCartItem = async (productId: string) => run(removeCartItem(productId));
+export const handleSetCartGift = async (isGift: boolean) => run(setCartGift(isGift));
+export const handleMergeCart = async (items: CartItem[], isGift?: boolean) => run(mergeCart(items, isGift));
+
+// the cart of a visitor
+export const handlePreviewCart = async (items: CartItem[], isGift: boolean) => run(previewCart(items, isGift));
+
+// "You may also like". An empty list simply hides that part of the page.
+export async function handleGetSuggestions(productIds: string[]): Promise<ProductCard[]> {
+  try {
+    return (await getSuggestions(productIds)).data;
+  } catch {
+    return [];
+  }
+}

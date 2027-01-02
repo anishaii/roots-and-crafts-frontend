@@ -51,7 +51,17 @@ function IconLink({
   );
 }
 
-export default function Navbar() {
+// the small number on an icon
+function Badge({ count }: { count: number }) {
+  if (count === 0) return null;
+  return (
+    <span className="absolute top-0.5 right-0 flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-xs font-semibold text-primary-foreground">
+      {count > 99 ? "99+" : count}
+    </span>
+  );
+}
+
+export default function Navbar({ favouriteCount }: { favouriteCount: number }) {
   const pathname = usePathname();
   const { user, logout } = useAuth();
   const { count } = useCart();
@@ -93,8 +103,12 @@ export default function Navbar() {
           </div>
           {user && (
             <div className="hidden sm:block">
-              <IconLink href={ROUTES.favourites} label="Favourites">
+              <IconLink
+                href={ROUTES.favourites}
+                label={favouriteCount > 0 ? `Favourites, ${favouriteCount} saved` : "Favourites"}
+              >
                 <Heart />
+                <Badge count={favouriteCount} />
               </IconLink>
             </div>
           )}
@@ -103,11 +117,7 @@ export default function Navbar() {
             label={count > 0 ? `Cart, ${count} ${count === 1 ? "piece" : "pieces"}` : "Cart"}
           >
             <ShoppingCart />
-            {count > 0 && (
-              <span className="absolute top-0.5 right-0 flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-xs font-semibold text-primary-foreground">
-                {count > 99 ? "99+" : count}
-              </span>
-            )}
+            <Badge count={count} />
           </IconLink>
 
           <div className="ml-2 hidden lg:block">

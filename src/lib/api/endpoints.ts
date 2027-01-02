@@ -15,17 +15,21 @@ export const API = {
   PRODUCT: {
     LIST: "/api/product",
     FILTERS: "/api/product/filters",
+    SUGGESTIONS: "/api/product/suggestions",
     BY_SLUG: (slug: string) => `/api/product/${encodeURIComponent(slug)}`,
     REVIEWS: (slug: string) => `/api/product/${encodeURIComponent(slug)}/review`,
   },
   FAVOURITE: {
+    LIST: "/api/favourite",
     IDS: "/api/favourite/ids",
     BY_PRODUCT: (productId: string) => `/api/favourite/${encodeURIComponent(productId)}`, // POST saves, DELETE removes
   },
   CART: {
-    GET: "/api/cart",
+    GET: "/api/cart", // PATCH changes isGift
     ADD_ITEM: "/api/cart/item",
+    BY_PRODUCT: (productId: string) => `/api/cart/item/${encodeURIComponent(productId)}`, // PATCH quantity, DELETE
     MERGE: "/api/cart/merge",
+    PREVIEW: "/api/cart/preview",
   },
   SUBSCRIBER: "/api/subscriber",
 } as const;
